@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memora.services/contracts/0.2/attestation-v1.schema.json",
+  "title": "Memora 0.2 draft / attestation-v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "memora.ci.attestation.v1"
+    },
+    "decision": {
+      "const": "PASS"
+    },
+    "build": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "registrySha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "releaseSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "answersSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "observedAt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "issuedAt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "expiresAt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{86}==$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "decision",
+    "build",
+    "registrySha256",
+    "releaseSha256",
+    "answersSha256",
+    "observedAt",
+    "issuedAt",
+    "expiresAt",
+    "signature"
+  ]
+}

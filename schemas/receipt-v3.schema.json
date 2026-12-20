@@ -1,0 +1,391 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memora.services/contracts/0.2/receipt-v3.schema.json",
+  "title": "Memora 0.2 draft / receipt-v3",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "memora-autopilot-case-v3"
+    },
+    "payload": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/legacy"
+        },
+        {
+          "$ref": "#/$defs/paired"
+        }
+      ]
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{86}==$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "payload",
+    "signature"
+  ],
+  "$defs": {
+    "legacy": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "memora-autopilot-case-v2"
+        },
+        "gitBinding": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": 1
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "baseRevision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "runnerSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "workerSha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "version",
+            "revision",
+            "baseRevision",
+            "runnerSha256",
+            "workerSha256"
+          ]
+        },
+        "baseObservationsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observationsSha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "passed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "newRegressions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "stillFailing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "recovered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "baseComparison": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "passedBefore": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "lost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "recovered": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "stillFailing": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "relapses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "appended": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "appendedFailed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "total",
+            "passedBefore",
+            "lost",
+            "recovered",
+            "stillFailing",
+            "relapses",
+            "appended",
+            "appendedFailed"
+          ]
+        },
+        "failureTypes": {
+          "type": "object",
+          "properties": {
+            "unexpectedSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "missingSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "wrongSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "unexpectedSource",
+            "missingSource",
+            "wrongSource"
+          ]
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "unexpectedSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "missingSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "wrongSource": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "passed": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "expectedNull": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "lost": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            },
+            "relapses": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000
+            }
+          },
+          "additionalProperties": false,
+          "required": [
+            "unexpectedSource",
+            "missingSource",
+            "wrongSource",
+            "total",
+            "passed",
+            "expectedNull",
+            "lost",
+            "relapses"
+          ]
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "gitBinding",
+        "baseObservationsSha256",
+        "observationsSha256",
+        "total",
+        "passed",
+        "newRegressions",
+        "stillFailing",
+        "recovered",
+        "baseComparison",
+        "failureTypes",
+        "summary",
+        "status"
+      ]
+    },
+    "paired": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "memora.paired.v1"
+        },
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL"
+          ]
+        },
+        "minAccuracy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxRegressions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "accuracyPassed": {
+          "type": "boolean"
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2000
+        },
+        "baselineCorrect": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "regressions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "fixes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "criticalFailures": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "cases": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "number": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2000
+              },
+              "before": {
+                "type": "boolean"
+              },
+              "after": {
+                "type": "boolean"
+              },
+              "change": {
+                "enum": [
+                  "kept",
+                  "existing",
+                  "fix",
+                  "regression"
+                ]
+              },
+              "critical": {
+                "type": "boolean"
+              },
+              "evidence": {
+                "type": "object",
+                "properties": {
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "sha256"
+                ]
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "number",
+              "before",
+              "after",
+              "change",
+              "critical"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "status",
+        "minAccuracy",
+        "maxRegressions",
+        "accuracyPassed",
+        "total",
+        "baselineCorrect",
+        "correct",
+        "regressions",
+        "fixes",
+        "criticalFailures",
+        "cases"
+      ]
+    }
+  }
+}

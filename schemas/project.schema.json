@@ -1,0 +1,184 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memora.services/contracts/0.2/project.schema.json",
+  "title": "Memora 0.2 draft / project",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "memora-project"
+    },
+    "version": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 60
+        },
+        "baseline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 19
+        },
+        "critical": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 2000,
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1999
+          },
+          "uniqueItems": true
+        },
+        "minAccuracy": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxRegressions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "runs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "pattern": "\\S",
+                "maxLength": 48
+              },
+              "cases": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2000,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "question": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "expected": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    },
+                    "actual": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      ]
+                    }
+                  },
+                  "additionalProperties": false,
+                  "required": [
+                    "question",
+                    "expected",
+                    "actual"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "cases"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "baseline",
+        "critical",
+        "minAccuracy",
+        "maxRegressions",
+        "runs"
+      ]
+    },
+    "telemetry_id": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "project"
+  ],
+  "if": {
+    "properties": {
+      "version": {
+        "const": 2
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "project": {
+        "properties": {
+          "baseline": {
+            "const": 0
+          },
+          "runs": {
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "project": {
+        "properties": {
+          "runs": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  }
+}

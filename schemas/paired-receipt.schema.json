@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memora.services/contracts/0.2/paired-receipt.schema.json",
+  "title": "Memora 0.2 draft / paired-receipt",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "memora.paired.v1"
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "minAccuracy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "maxRegressions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "accuracyPassed": {
+      "type": "boolean"
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "baselineCorrect": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "correct": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "regressions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "fixes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "criticalFailures": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 2000,
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000
+          },
+          "before": {
+            "type": "boolean"
+          },
+          "after": {
+            "type": "boolean"
+          },
+          "change": {
+            "enum": [
+              "kept",
+              "existing",
+              "fix",
+              "regression"
+            ]
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "sha256"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "number",
+          "before",
+          "after",
+          "change",
+          "critical"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "status",
+    "minAccuracy",
+    "maxRegressions",
+    "accuracyPassed",
+    "total",
+    "baselineCorrect",
+    "correct",
+    "regressions",
+    "fixes",
+    "criticalFailures",
+    "cases"
+  ]
+}

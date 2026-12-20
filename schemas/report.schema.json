@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://memora.services/contracts/0.2/report.schema.json",
+  "title": "Memora 0.2 draft / report",
+  "type": "object",
+  "properties": {
+    "passed": {
+      "type": "boolean"
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "answerable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "answerable",
+        "hits",
+        "rejected",
+        "accuracy"
+      ]
+    },
+    "candidate": {
+      "type": "object",
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "answerable": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "hits": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "rejected": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "accuracy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "answerable",
+        "hits",
+        "rejected",
+        "accuracy"
+      ]
+    },
+    "fixes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "regressions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "unchanged": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "delta": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "pValue": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "maxRegressions": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100000
+    },
+    "minAccuracy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "passed",
+    "total",
+    "baseline",
+    "candidate",
+    "fixes",
+    "regressions",
+    "unchanged",
+    "delta",
+    "pValue",
+    "maxRegressions",
+    "minAccuracy"
+  ]
+}

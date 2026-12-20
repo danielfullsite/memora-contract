@@ -1,0 +1,11 @@
+{
+  "name": "memora-contract",
+  "version": "0.2.0-rc.1",
+  "description": "Standalone JSON Schema documents for Memora checks and evidence",
+  "author": "Daniel Ramonfaur",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { "./schemas/*.json": "./schemas/*.json" },
+  "files": ["schemas/*.schema.json", "LICENSE", "README.md"],
+  "scripts": { "test": "node --test tests/*.test.mjs" }
+}
