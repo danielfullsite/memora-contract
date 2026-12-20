@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "memora-contract"
-version = "0.2.0rc1"
+version = "0.2.0rc2"
 authors = [{name = "Daniel Ramonfaur"}]
 description = "JSON Schemas and conformance tests for paired retrieval checks, release receipts and attestations. Draft 0.2."
 keywords = ["agent-memory", "attestation", "conformance-testing", "json-schema", "llm-evaluation", "rag-evaluation", "regression-testing", "retrieval"]

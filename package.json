@@ -1,6 +1,6 @@
 {
   "name": "memora-contract",
-  "version": "0.2.0-rc.1",
+  "version": "0.2.0-rc.2",
   "description": "JSON Schemas and conformance tests for paired retrieval checks, release receipts and attestations. Draft 0.2.",
   "keywords": ["agent-memory", "attestation", "conformance-testing", "json-schema", "llm-evaluation", "rag-evaluation", "regression-testing", "retrieval"],
   "repository": {"type": "git", "url": "git+https://github.com/danielfullsite/memora-contract.git"},
