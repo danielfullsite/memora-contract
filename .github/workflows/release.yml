@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: Verify packages or publish one registry from the reviewed v0.2.0-rc.1 tag
+        description: Verify packages or publish one registry from the reviewed v0.2.0-rc.2 tag
         type: choice
         default: verify
         options: [verify, npm, pypi]
@@ -29,7 +29,7 @@ jobs:
         run: |
           test "$GITHUB_REPOSITORY" = 'danielfullsite/memora-contract'
           test "$REPO_ID" = '1503955458'
-          test "$GITHUB_REF" = 'refs/tags/v0.2.0-rc.1'
+          test "$GITHUB_REF" = 'refs/tags/v0.2.0-rc.2'
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24.22.3'
@@ -52,19 +52,19 @@ jobs:
           tarball, = (root / "npm").glob("*.tgz")
           wheel, = (root / "pypi").glob("*.whl")
           ref = os.environ["GITHUB_REF"]
-          if ref.startswith("refs/tags/") and ref != "refs/tags/v0.2.0-rc.1":
+          if ref.startswith("refs/tags/") and ref != "refs/tags/v0.2.0-rc.2":
               raise SystemExit("Unexpected tag")
           url = "https://github.com/danielfullsite/memora-contract"
           with tarfile.open(tarball) as archive:
               package = json.load(archive.extractfile("package/package.json"))
-              if (package["name"], package["version"]) != ("memora-contract", "0.2.0-rc.1"):
+              if (package["name"], package["version"]) != ("memora-contract", "0.2.0-rc.2"):
                   raise SystemExit("Unexpected npm release")
               if package["repository"]["url"] != "git+" + url + ".git":
                   raise SystemExit("Unexpected npm repository")
           with zipfile.ZipFile(wheel) as archive:
               meta, = [s for s in archive.namelist() if s.endswith(".dist-info/METADATA")]
               data = BytesParser().parsebytes(archive.read(meta))
-              if (data["Name"], data["Version"]) != ("memora-contract", "0.2.0rc1"):
+              if (data["Name"], data["Version"]) != ("memora-contract", "0.2.0rc2"):
                   raise SystemExit("Unexpected Python release")
               if "Repository, " + url not in data.get_all("Project-URL", []):
                   raise SystemExit("Unexpected Python repository")
@@ -90,7 +90,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' && inputs.target == 'npm' &&
       github.repository == 'danielfullsite/memora-contract' && github.repository_id == '1503955458' &&
-      github.ref == 'refs/tags/v0.2.0-rc.1'
+      github.ref == 'refs/tags/v0.2.0-rc.2'
     environment: npm
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -112,7 +112,7 @@ jobs:
     if: >-
       github.event_name == 'workflow_dispatch' && inputs.target == 'pypi' &&
       github.repository == 'danielfullsite/memora-contract' && github.repository_id == '1503955458' &&
-      github.ref == 'refs/tags/v0.2.0-rc.1'
+      github.ref == 'refs/tags/v0.2.0-rc.2'
     environment: pypi
     runs-on: ubuntu-latest
     timeout-minutes: 5

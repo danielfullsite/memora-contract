@@ -27,8 +27,10 @@ npm test
 python -m unittest discover -s tests -v
 ```
 
-From a separate project, install the checkout with `npm install /path/to/memora-contract`
-or `python -m pip install /path/to/memora-contract`. Read the documents locally.
+From a separate project, install the release candidate with `npm install memora-contract@next`
+or `python -m pip install memora-contract==0.2.0rc2`, or install a checkout with
+`npm install /path/to/memora-contract` or `python -m pip install /path/to/memora-contract`.
+Read the documents locally.
 
 ```js
 import project from "memora-contract/schemas/project.schema.json" with { type: "json" };
@@ -62,8 +64,10 @@ Use the normalized field order of the Memora Core reference implementation and c
 
 El paquete se llama `memora-contract` en npm y PyPI. En Python usa `from memora_contract import schema`.
 
-Instala desde la copia local con `npm install /ruta/a/memora-contract` o
-`python -m pip install /ruta/a/memora-contract`. Las pruebas requieren el extra
+Instala desde los registros con `npm install memora-contract@next` o
+`python -m pip install memora-contract==0.2.0rc2`, o desde la copia local con
+`npm install /ruta/a/memora-contract` o `python -m pip install /ruta/a/memora-contract`.
+Las pruebas requieren el extra
 `[test]` de Python. Los identificadores de esquema son nombres estables. Los
 archivos se leen localmente. El campo opcional `telemetry_id` permite importar
 proyectos. El paquete no registra actividad ni hace solicitudes de red.
