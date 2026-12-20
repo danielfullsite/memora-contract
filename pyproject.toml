@@ -6,11 +6,15 @@ build-backend = "setuptools.build_meta"
 name = "memora-contract"
 version = "0.2.0rc1"
 authors = [{name = "Daniel Ramonfaur"}]
-description = "JSON Schemas for paired retrieval checks and evidence"
+description = "JSON Schemas and conformance tests for paired retrieval checks, release receipts and attestations. Draft 0.2."
+keywords = ["agent-memory", "attestation", "conformance-testing", "json-schema", "llm-evaluation", "rag-evaluation", "regression-testing", "retrieval"]
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
+
+[project.urls]
+Repository = "https://github.com/danielfullsite/memora-contract"
 
 [project.optional-dependencies]
 test = ["jsonschema==4.26.0"]

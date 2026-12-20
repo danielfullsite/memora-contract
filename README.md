@@ -15,6 +15,9 @@ Draft interchange format for paired retrieval checks. Each file under `schemas/`
 
 ## Install and test
 
+The npm and Python distributions are both named `memora-contract`.
+In Python use `from memora_contract import schema`.
+
 In a checkout of this repository, use Node.js 22.13+ and Python 3.10+.
 Run these commands in a fresh virtual environment. The test suite uses synthetic inputs.
 
@@ -56,6 +59,8 @@ A supplied evidence field contains exactly one property, `sha256`, with 64 lower
 Use the normalized field order of the Memora Core reference implementation and compact UTF-8 JSON. For a v3 receipt, sign the schema identifier, a single NUL byte and the normalized payload. For an attestation, sign the identifier, a NUL byte and the normalized object without its signature. Pin the public key separately. Validate arithmetic and input hashes independently. Require a current attestation for the specific build. Reject unsigned evidence for authorization.
 
 ## Español
+
+El paquete se llama `memora-contract` en npm y PyPI. En Python usa `from memora_contract import schema`.
 
 Instala desde la copia local con `npm install /ruta/a/memora-contract` o
 `python -m pip install /ruta/a/memora-contract`. Las pruebas requieren el extra

@@ -1,7 +1,10 @@
 {
   "name": "memora-contract",
   "version": "0.2.0-rc.1",
-  "description": "Standalone JSON Schema documents for Memora checks and evidence",
+  "description": "JSON Schemas and conformance tests for paired retrieval checks, release receipts and attestations. Draft 0.2.",
+  "keywords": ["agent-memory", "attestation", "conformance-testing", "json-schema", "llm-evaluation", "rag-evaluation", "regression-testing", "retrieval"],
+  "repository": {"type": "git", "url": "git+https://github.com/danielfullsite/memora-contract.git"},
+  "publishConfig": {"access": "public", "registry": "https://registry.npmjs.org/"},
   "author": "Daniel Ramonfaur",
   "license": "Apache-2.0",
   "type": "module",
