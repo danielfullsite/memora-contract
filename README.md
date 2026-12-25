@@ -1,5 +1,7 @@
 # Memora Contract 0.2
 
+> **Part of [Memora Checks](https://github.com/danielfullsite/memora-checks)**, the canonical repository: README, examples, benchmark replay, issues and discussions live there. This repository holds the JSON Schemas the checks and receipts follow. Star and file issues on memora-checks so everything stays in one place.
+
 Draft interchange format for paired retrieval checks. Each file under `schemas/` is a standalone JSON Schema 2020-12 document. Load the schema locally and validate UTF-8 JSON with unique keys. Schema validation checks structure. A verifier must also check ordering, labels, totals, policy and signatures.
 
 | Schema | Meaning |
